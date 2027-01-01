@@ -1,3 +1,20 @@
+# Katalog dan rating buku
+
+Aplikasi Laravel 10 dengan PHP 8.2 untuk menelusuri buku dan memberi penilaian. Buka [daftar rute](routes/web.php) untuk melihat pemetaan ke controller.
+
+| Tujuan | Rute |
+| --- | --- |
+| Daftar buku | `GET /books` |
+| Peringkat penulis | `GET /authors/top` |
+| Formulir rating | `GET /ratings/create` |
+| Pilihan buku per penulis | `GET /api/author/{author}/books` |
+
+Pilihan buku diurutkan berdasarkan judul dan dibatasi hingga 200 entri per penulis. Saat mengirim `POST /ratings`, gunakan ID pengguna yang ada dan pilih buku milik penulis tersebut. [Aturan validasi](app/Http/Controllers/RatingController.php) menerima bilangan bulat 1–10 dan ulasan opsional hingga 2.000 karakter. Pengguna harus menunggu 24 jam sebelum menilai buku yang sama lagi.
+
+Untuk data contoh, jalankan `php artisan db:seed` pada database pengembangan yang sudah dimigrasi. [DatabaseSeeder](database/seeders/DatabaseSeeder.php) memanggil seeder penulis, kategori, buku, lalu rating.
+
+---
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
